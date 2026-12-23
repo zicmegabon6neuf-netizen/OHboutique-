@@ -35,3 +35,19 @@ if(matchMedia('(display-mode: standalone)').matches)$('#installApp').classList.a
 $('#installApp').onclick=async()=>{if(installEvent){installEvent.prompt();await installEvent.userChoice;installEvent=null;return;}
 alert(/iphone|ipad|ipod/i.test(navigator.userAgent)?'Sur iPhone : ouvrez le site dans Safari, touchez Partager, puis « Sur l’écran d’accueil ».':'Ouvrez le menu du navigateur (⋮), puis « Installer l’application » ou « Ajouter à l’écran d’accueil ».');};
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js');
+
+const fiche=document.createElement('dialog');fiche.className='fiche';document.body.append(fiche);
+function ouvrirFiche(p){
+  const dispo=p.stock>0;
+  fiche.innerHTML=`<button type="button" class="fiche-fermer" aria-label="Fermer">×</button><div class="fiche-photo"><img src="${imgSrc(p)}" alt="${esc(p.name)}" title="Toucher pour agrandir"></div><div class="fiche-texte"><small>${esc(p.category)}</small><h2>${esc(p.name)}</h2><strong>${Number(p.price).toLocaleString('fr-FR')} FCFA</strong><p>${esc(p.description||'Aucune description.')}</p><p>${dispo?'En stock : '+Number(p.stock):'Rupture de stock'} · Paiement à la livraison</p><button type="button" class="btn orange full" id="ficheAjouter" ${dispo?'':'disabled'}>Ajouter au panier</button></div>`;
+  fiche.querySelector('.fiche-fermer').onclick=()=>fiche.close();
+  fiche.querySelector('.fiche-photo').onclick=e=>e.currentTarget.classList.toggle('zoom');
+  fiche.querySelector('#ficheAjouter').onclick=()=>{fiche.close();addCart(p.id);};
+  fiche.showModal();fiche.scrollTop=0;
+}
+$('#productGrid').addEventListener('click',e=>{
+  const photo=e.target.closest('.product-photo');if(!photo||e.target.closest('[data-add]'))return;
+  const carte=photo.closest('.product-card'),id=Number(carte.querySelector('[data-add]')?.dataset.add);
+  const p=state.products.find(x=>x.id===id)||state.products.find(x=>x.name===photo.querySelector('img').alt);
+  if(p)ouvrirFiche(p);
+});

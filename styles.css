@@ -11,3 +11,15 @@
 @keyframes splashOut{to{opacity:0;visibility:hidden}}
 @media(prefers-reduced-motion:reduce){.splash{display:none}}
 #installApp{background:#ff7900;border:0;color:#111;padding:13px 16px;font-size:13px;font-weight:700}
+.product-photo{cursor:pointer}
+.fiche{width:min(520px,94vw);max-height:90vh;padding:0;border:0;background:#fff;color:#111;overflow:auto}
+.fiche::backdrop{background:rgba(0,0,0,.7)}
+.fiche-photo{overflow:auto;background:#efede8;max-height:60vh;cursor:zoom-in}
+.fiche-photo img{display:block;width:100%}
+.fiche-photo.zoom{cursor:zoom-out}
+.fiche-photo.zoom img{width:220%;max-width:none}
+.fiche-texte{padding:20px}
+.fiche-texte h2{margin:6px 0}
+.fiche-texte strong{font-size:20px;color:#d96500}
+.fiche-texte p{line-height:1.5;overflow-wrap:anywhere}
+.fiche-fermer{position:sticky;top:8px;float:right;margin:8px 8px -52px 0;width:44px;height:44px;border:0;border-radius:50%;background:#111;color:#fff;font-size:24px;z-index:2}
